@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vedi Budget Forecasting 2025–27</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg: #0f0e0c;
+    --surface: #181614;
+    --card: #1f1d1a;
+    --border: rgba(255,255,255,0.07);
+
+    /* FY25 palette */
+    --o1: #f97316;
+    --o2: #ea580c;
+    --o3: #c2410c;
+    --o4: #9a3412;
+    --o-light: rgba(249,115,22,0.12);
+    --o-border: rgba(249,115,22,0.25);
+
+    /* FY26 palette */
+    --g1: #4ade80;
+    --g2: #22c55e;
+    --g3: #16a34a;
+    --g4: #15803d;
+    --g-light: rgba(74,222,128,0.1);
+    --g-border: rgba(74,222,128,0.25);
+
+    --white: #f5f2ee;
+    --muted: #6b6560;
+    --muted2: #4a4540;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    min-height: 100vh;
+  }
+
+  /* ── HERO COVER ── */
+  .cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    padding: 80px 40px;
+  }
+
+  .cover-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 20% 60%, rgba(249,115,22,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 30%, rgba(74,222,128,0.08) 0%, transparent 55%);
+  }
+
+  .cover-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .cover-content { position: relative; z-index: 1; max-width: 800px; }
+
+  .cover-eyebrow {
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--o1);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .cover-eyebrow::before,
+  .cover-eyebrow::after {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--o1);
+    opacity: 0.5;
+  }
+
+  .cover h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -2px;
+    margin-bottom: 24px;
+  }
+
+  .cover h1 .line1 { color: var(--white); display: block; }
+  .cover h1 .line2 { color: var(--o1); display: block; }
+  .cover h1 .line3 { color: var(--g1); display: block; font-size: 70%; }
+
+  .cover-sub {
+    font-size: 0.85rem;
+    color: var(--muted);
+    letter-spacing: 1px;
+    margin-bottom: 60px;
+  }
+
+  .cover-stats {
+    display: flex;
+    gap: 0;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    background: rgba(255,255,255,0.02);
+    backdrop-filter: blur(10px);
+  }
+
+  .cs-item {
+    padding: 22px 36px;
+    border-right: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .cs-item:last-child { border-right: none; }
+
+  .cs-item .cv { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; }
+  .cs-item .cl { font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+  .cs-item.orange .cv { color: var(--o1); }
+  .cs-item.green .cv { color: var(--g1); }
+  .cs-item.white .cv { color: var(--white); }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.62rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    z-index: 1;
+  }
+
+  .scroll-arrow {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, transparent, var(--muted2));
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+
+  /* ── YEAR SECTIONS ── */
+  .year-section {
+    padding: 80px 0;
+    position: relative;
+  }
+
+  .year-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 48px;
+  }
+
+  /* Year header */
+  .year-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 56px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .yh-left {}
+
+  .yh-tag {
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .yh-tag .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .fy25 .yh-tag { color: var(--o1); }
+  .fy25 .yh-tag .dot { background: var(--o1); }
+  .fy26 .yh-tag { color: var(--g1); }
+  .fy26 .yh-tag .dot { background: var(--g1); }
+
+  .yh-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    letter-spacing: -2px;
+    line-height: 1;
+  }
+
+  .fy25 .yh-title { color: var(--o1); }
+  .fy26 .yh-title { color: var(--g1); }
+
+  .yh-right {
+    display: flex;
+    gap: 32px;
+    align-items: flex-end;
+  }
+
+  .yh-kpi { text-align: right; }
+  .yh-kpi .kv { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; }
+  .yh-kpi .kl { font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
+  .fy25 .yh-kpi .kv { color: var(--o1); }
+  .fy26 .yh-kpi .kv { color: var(--g1); }
+
+  /* ── SECTION LABELS ── */
+  .sec-label {
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .fy25 .sec-label { color: var(--o1); }
+  .fy26 .sec-label { color: var(--g1); }
+
+  .sec-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+  }
+
+  .card-title {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  /* ── GRIDS ── */
+  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+  .g13 { display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px; }
+  .g31 { display: grid; grid-template-columns: 1fr 1.5fr; gap: 20px; }
+  .g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+  /* ── KPI CARDS ── */
+  .kpi-grid { margin-bottom: 36px; }
+
+  .kpi-card {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 22px;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .kpi-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+
+  .fy25 .kpi-card::before { background: var(--o1); }
+  .fy26 .kpi-card::before { background: var(--g1); }
+
+  .kpi-label {
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .kpi-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.65rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .fy25 .kpi-value { color: var(--o1); }
+  .fy26 .kpi-value { color: var(--g1); }
+
+  .kpi-sub {
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  /* ── CHART HEIGHTS ── */
+  .ch220 { position: relative; height: 220px; }
+  .ch260 { position: relative; height: 260px; }
+  .ch300 { position: relative; height: 300px; }
+  .ch340 { position: relative; height: 340px; }
+
+  /* ── TABLES ── */
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+
+  thead th {
+    padding: 10px 14px;
+    font-size: 0.58rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  thead th.r { text-align: right; }
+
+  tr.dept-hd td {
+    padding: 8px 14px;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-top: 2px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .fy25 tr.dept-hd td { background: rgba(249,115,22,0.08); color: var(--o1); }
+  .fy26 tr.dept-hd td { background: rgba(74,222,128,0.07); color: var(--g1); }
+
+  tr.trow td {
+    padding: 9px 14px 9px 28px;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+    color: #d4cfc8;
+    vertical-align: middle;
+  }
+
+  tr.trow td.r { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.trow td.dim { color: var(--muted2); font-size: 0.75rem; }
+  tr.trow:hover td { background: rgba(255,255,255,0.02); }
+
+  tr.plain td {
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    color: #d4cfc8;
+    vertical-align: middle;
+  }
+
+  tr.plain td.r { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.plain:hover td { background: rgba(255,255,255,0.02); }
+
+  tr.total-tr td {
+    padding: 12px 14px;
+    font-weight: 700;
+    font-size: 0.82rem;
+    font-variant-numeric: tabular-nums;
+    border-top: 1px solid var(--border);
+  }
+
+  tr.total-tr td.r { text-align: right; }
+  .fy25 tr.total-tr td { background: rgba(249,115,22,0.12); color: var(--o1); }
+  .fy26 tr.total-tr td { background: rgba(74,222,128,0.1); color: var(--g1); }
+
+  tr.profit-tr td {
+    padding: 11px 14px;
+    font-weight: 700;
+    font-size: 0.82rem;
+    font-variant-numeric: tabular-nums;
+    color: #fff;
+  }
+
+  tr.profit-tr td.r { text-align: right; }
+  .fy25 tr.profit-tr td { background: var(--o3); }
+  .fy26 tr.profit-tr td { background: var(--g3); }
+
+  tr.note-tr td {
+    padding: 8px 14px;
+    font-size: 0.68rem;
+    color: var(--muted);
+    font-style: italic;
+    border-top: 1px solid var(--border);
+    background: rgba(255,255,255,0.01);
+  }
+
+  /* ── CHIPS ── */
+  .chip {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 20px;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    vertical-align: middle;
+  }
+
+  .c-o { background: rgba(249,115,22,0.15); color: var(--o1); border: 1px solid rgba(249,115,22,0.3); }
+  .c-g { background: rgba(74,222,128,0.12); color: var(--g1); border: 1px solid rgba(74,222,128,0.25); }
+  .c-b { background: rgba(96,165,250,0.12); color: #60a5fa; border: 1px solid rgba(96,165,250,0.25); }
+  .c-n { background: rgba(255,255,255,0.06); color: var(--muted); border: 1px solid var(--border); }
+
+  /* ── PROGRESS BARS ── */
+  .prog-list { display: flex; flex-direction: column; gap: 14px; }
+  .prog-meta { display: flex; justify-content: space-between; margin-bottom: 5px; }
+  .prog-name { font-size: 0.75rem; color: var(--white); }
+  .prog-val { font-size: 0.72rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .prog-bg { height: 5px; background: rgba(255,255,255,0.06); border-radius: 3px; overflow: hidden; }
+  .prog-fill { height: 100%; border-radius: 3px; }
+
+  /* ── PROFIT BANNER ── */
+  .profit-banner {
+    border-radius: 12px;
+    padding: 32px 36px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 36px;
+  }
+
+  .fy25 .profit-banner { background: linear-gradient(135deg, #431407, #7c2d12); border: 1px solid rgba(249,115,22,0.2); }
+  .fy26 .profit-banner { background: linear-gradient(135deg, #052e16, #14532d); border: 1px solid rgba(74,222,128,0.2); }
+
+  .pb-item { padding: 0 28px; border-right: 1px solid rgba(255,255,255,0.1); }
+  .pb-item:first-child { padding-left: 0; }
+  .pb-item:last-child { border-right: none; }
+
+  .pb-label { font-size: 0.58rem; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 8px; }
+  .pb-val { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; line-height: 1; color: #fff; }
+  .pb-sub { font-size: 0.7rem; color: rgba(255,255,255,0.5); margin-top: 5px; }
+  .fy25 .pb-val.accent { color: var(--o1); }
+  .fy26 .pb-val.accent { color: var(--g1); }
+
+  /* ── SPACER ── */
+  .spacer { height: 48px; }
+
+  /* ── COMPARE STRIP ── */
+  .compare-strip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 36px 48px;
+    margin: 0 auto 0;
+    position: relative;
+  }
+
+  .compare-strip h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 32px;
+    color: var(--white);
+  }
+
+  /* ── FOOTER ── */
+  .doc-footer {
+    border-top: 1px solid var(--border);
+    padding: 28px 48px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.65rem;
+    color: var(--muted2);
+    letter-spacing: 0.5px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  /* Section margin */
+  .mb36 { margin-bottom: 36px; }
+  .mb24 { margin-bottom: 24px; }
+  .mt36 { margin-top: 36px; }
+  .mt24 { margin-top: 24px; }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate { animation: fadeUp 0.6s ease both; }
+
+  @media (max-width: 900px) {
+    .g2, .g3, .g4, .g13, .g31 { grid-template-columns: 1fr; }
+    .kpi-grid.g4 { grid-template-columns: 1fr 1fr; }
+    .cover-stats { flex-wrap: wrap; }
+    .yh-title { font-size: 2.4rem; }
+    .year-head { flex-direction: column; align-items: flex-start; gap: 20px; }
+    .profit-banner { grid-template-columns: 1fr 1fr; gap: 20px; }
+    .pb-item { padding: 0 0 16px; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════
+     COVER PAGE
+═══════════════════════════ -->
+<div class="cover">
+  <div class="cover-bg"></div>
+  <div class="cover-grid"></div>
+  <div class="cover-content">
+    <div class="cover-eyebrow">Budget Forecasting Report</div>
+    <h1>
+      <span class="line1">VEDI</span>
+      <span class="line2">FY 2025–26</span>
+      <span class="line3">& FY 2026–27 Forecast</span>
+    </h1>
+    <p class="cover-sub">Actuals · Expenses · Income · Budget Allocation · Profit Outlook</p>
+    <div class="cover-stats">
+      <div class="cs-item orange">
+        <div class="cv">₹4.50 Cr</div>
+        <div class="cl">FY25-26 Revenue</div>
+      </div>
+      <div class="cs-item orange">
+        <div class="cv">9%</div>
+        <div class="cl">Current Margin</div>
+      </div>
+      <div class="cs-item white">
+        <div class="cv">→</div>
+        <div class="cl">Growth</div>
+      </div>
+      <div class="cs-item green">
+        <div class="cv">₹8.00 Cr</div>
+        <div class="cl">FY26-27 Target</div>
+      </div>
+      <div class="cs-item green">
+        <div class="cv">40.3%</div>
+        <div class="cl">Target Margin</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     FY 2025 – 26
+═══════════════════════════════════════════ -->
+<div class="year-section fy25">
+  <div class="container">
+
+    <!-- Year Header -->
+    <div class="year-head">
+      <div class="yh-left">
+        <div class="yh-tag"><span class="dot"></span> Current Financial Year</div>
+        <div class="yh-title">FY 2025 – 26</div>
+      </div>
+      <div class="yh-right">
+        <div class="yh-kpi"><div class="kv">₹4,50,00,000</div><div class="kl">Total Income</div></div>
+        <div class="yh-kpi"><div class="kv">₹4,09,50,492</div><div class="kl">Total Expenses</div></div>
+        <div class="yh-kpi"><div class="kv">₹4,04,950</div><div class="kl">Net Profit</div></div>
+        <div class="yh-kpi"><div class="kv">9.00%</div><div class="kl">Margin</div></div>
+      </div>
+    </div>
+
+    <!-- KPI Strip -->
+    <div class="kpi-grid g4 mb36">
+      <div class="kpi-card">
+        <div class="kpi-label">Website + Ecom</div>
+        <div class="kpi-value">₹2.70 Cr</div>
+        <div class="kpi-sub">60% of total income</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Offline Sales</div>
+        <div class="kpi-value">₹1.80 Cr</div>
+        <div class="kpi-sub">40% of total income</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Largest Expense</div>
+        <div class="kpi-value">₹2.26 Cr</div>
+        <div class="kpi-sub">Salary — 55.3% of expenses</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Expense Ratio</div>
+        <div class="kpi-value">91%</div>
+        <div class="kpi-sub">of total income consumed</div>
+      </div>
+    </div>
+
+    <!-- ── INCOME SECTION ── -->
+    <div class="sec-label">01 — Income</div>
+    <div class="g13 mb36">
+
+      <!-- Income table -->
+      <div class="card">
+        <div class="card-title">Income Breakdown</div>
+        <table>
+          <thead>
+            <tr>
+              <th>Source</th>
+              <th class="r">Amount (₹)</th>
+              <th class="r">Share</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="plain">
+              <td>Website + Ecommerce</td>
+              <td class="r">₹2,70,00,000</td>
+              <td class="r"><span class="chip c-o">60%</span></td>
+            </tr>
+            <tr class="plain">
+              <td>Offline / Physical Sales</td>
+              <td class="r">₹1,80,00,000</td>
+              <td class="r"><span class="chip c-o">40%</span></td>
+            </tr>
+            <tr class="total-tr">
+              <td>TOTAL INCOME</td>
+              <td class="r">₹4,50,00,000</td>
+              <td class="r">100%</td>
+            </tr>
+            <tr class="profit-tr">
+              <td>Net Profit (after expenses)</td>
+              <td class="r">₹4,04,950</td>
+              <td class="r">9.00%</td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="height:20px"></div>
+        <!-- Income donut -->
+        <div class="ch220"><canvas id="inc25Donut"></canvas></div>
+      </div>
+
+      <!-- Income bar -->
+      <div class="card">
+        <div class="card-title">Income vs Expenses vs Profit</div>
+        <div class="ch300"><canvas id="inc25Overview"></canvas></div>
+      </div>
+
+    </div>
+
+    <!-- ── EXPENSES SECTION ── -->
+    <div class="sec-label">02 — Expenses</div>
+
+    <div class="g2 mb24">
+      <!-- Big bar chart -->
+      <div class="card">
+        <div class="card-title">Annual Spend by Department</div>
+        <div class="ch300"><canvas id="exp25Bar"></canvas></div>
+      </div>
+      <!-- Donut -->
+      <div class="card">
+        <div class="card-title">Expense Distribution (%)</div>
+        <div class="ch300"><canvas id="exp25Donut"></canvas></div>
+      </div>
+    </div>
+
+    <div class="g13 mb24">
+      <!-- Full expense table -->
+      <div class="card">
+        <div class="card-title">Full Expense Breakdown — All Departments</div>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:130px">Dept</th>
+              <th style="width:190px">Sub-Item</th>
+              <th class="r">Monthly (₹)</th>
+              <th class="r">Monthly Total</th>
+              <th class="r">Annual Total</th>
+              <th class="r">%</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="dept-hd"><td colspan="6">STORE</td></tr>
+            <tr class="trow"><td class="dim"></td><td>Raw Materials</td><td class="r">₹5,00,000</td><td class="r" rowspan="3" style="vertical-align:middle;background:rgba(249,115,22,0.06);font-weight:600">₹8,70,000</td><td class="r" rowspan="3" style="vertical-align:middle;background:rgba(249,115,22,0.06);font-weight:600">₹1,04,40,000</td><td class="r" rowspan="3" style="vertical-align:middle;background:rgba(249,115,22,0.06)"><span class="chip c-o">25.5%</span></td></tr>
+            <tr class="trow"><td class="dim"></td><td>Packing Materials</td><td class="r">₹3,50,000</td></tr>
+            <tr class="trow"><td class="dim"></td><td>Miscellaneous</td><td class="r">₹20,000</td></tr>
+
+            <tr class="dept-hd"><td colspan="6">LAB</td></tr>
+            <tr class="trow"><td class="dim"></td><td>R&amp;D</td><td class="r">₹5,000</td><td class="r" rowspan="3" style="vertical-align:middle;background:rgba(249,115,22,0.04);font-weight:600">₹25,000</td><td class="r" rowspan="3" style="vertical-align:middle;background:rgba(249,115,22,0.04);font-weight:600">₹3,00,000</td><td class="r" rowspan="3" style="vertical-align:middle;background:rgba(249,115,22,0.04)"><span class="chip c-n">0.7%</span></td></tr>
+            <tr class="trow"><td class="dim"></td><td>Testing</td><td class="r">₹15,000</td></tr>
+            <tr class="trow"><td class="dim"></td><td>Miscellaneous</td><td class="r">₹5,000</td></tr>
+
+            <tr class="dept-hd"><td colspan="6">COSMETICS</td></tr>
+            <tr class="trow"><td class="dim"></td><td>R&amp;D</td><td class="r">₹2,000</td><td class="r" rowspan="3" style="vertical-align:middle;background:rgba(249,115,22,0.04);font-weight:600">₹9,000</td><td class="r" rowspan="3" style="vertical-align:middle;background:rgba(249,115,22,0.04);font-weight:600">₹1,08,000</td><td class="r" rowspan="3" style="vertical-align:middle;background:rgba(249,115,22,0.04)"><span class="chip c-n">0.3%</span></td></tr>
+            <tr class="trow"><td class="dim"></td><td>Testing</td><td class="r">₹0</td></tr>
+            <tr class="trow"><td class="dim"></td><td>Miscellaneous</td><td class="r">₹7,000</td></tr>
+
+            <tr class="dept-hd"><td colspan="6">PRODUCTION</td></tr>
+            <tr class="trow"><td class="dim"></td><td>Miscellaneous</td><td class="r">₹10,000</td><td class="r" style="font-weight:600">₹10,000</td><td class="r" style="font-weight:600">₹1,20,000</td><td class="r"><span class="chip c-n">0.3%</span></td></tr>
+
+            <tr class="dept-hd"><td colspan="6">MARKETING</td></tr>
+            <tr class="trow"><td class="dim"></td><td>SEO</td><td class="r">₹75,000</td><td class="r" rowspan="4" style="vertical-align:middle;background:rgba(249,115,22,0.06);font-weight:600">₹2,52,000</td><td class="r" rowspan="4" style="vertical-align:middle;background:rgba(249,115,22,0.06);font-weight:600">₹30,24,000</td><td class="r" rowspan="4" style="vertical-align:middle;background:rgba(249,115,22,0.06)"><span class="chip c-o">7.4%</span></td></tr>
+            <tr class="trow"><td class="dim"></td><td>Performance (Fees+Ads)</td><td class="r">₹62,000</td></tr>
+            <tr class="trow"><td class="dim"></td><td>SSM</td><td class="r">₹80,000</td></tr>
+            <tr class="trow"><td class="dim"></td><td>Amazon</td><td class="r">₹35,000</td></tr>
+
+            <tr class="dept-hd"><td colspan="6">SHOPIFY</td></tr>
+            <tr class="trow"><td class="dim"></td><td>Fixed Platform</td><td class="r">₹2,00,000</td><td class="r" style="font-weight:600">₹2,00,000</td><td class="r" style="font-weight:600">₹24,00,000</td><td class="r"><span class="chip c-o">5.9%</span></td></tr>
+
+            <tr class="dept-hd"><td colspan="6">SALARY</td></tr>
+            <tr class="trow"><td class="dim"></td><td>Tamilnadu Team</td><td class="r">₹4,88,085</td><td class="r" rowspan="4" style="vertical-align:middle;background:rgba(249,115,22,0.08);font-weight:600">₹18,86,541</td><td class="r" rowspan="4" style="vertical-align:middle;background:rgba(249,115,22,0.08);font-weight:600">₹2,26,38,492</td><td class="r" rowspan="4" style="vertical-align:middle;background:rgba(249,115,22,0.08)"><span class="chip c-o">55.3%</span></td></tr>
+            <tr class="trow"><td class="dim"></td><td>Expenses</td><td class="r">₹2,17,762</td></tr>
+            <tr class="trow"><td class="dim"></td><td>Head Office</td><td class="r">₹9,59,281</td></tr>
+            <tr class="trow"><td class="dim"></td><td>Bangalore &amp; Mumbai</td><td class="r">₹2,21,413</td></tr>
+
+            <tr class="dept-hd"><td colspan="6">OTHERS</td></tr>
+            <tr class="trow"><td class="dim"></td><td>Electricity + Rent</td><td class="r">₹1,60,000</td><td class="r" style="font-weight:600">₹1,60,000</td><td class="r" style="font-weight:600">₹19,20,000</td><td class="r"><span class="chip c-o">4.7%</span></td></tr>
+
+            <tr class="total-tr">
+              <td colspan="3">TOTAL EXPENSES</td>
+              <td class="r">₹34,12,541</td>
+              <td class="r">₹4,09,50,492</td>
+              <td class="r">100%</td>
+            </tr>
+            <tr class="note-tr"><td colspan="6">91% of total income consumed in expenses. Only 9% retained as profit.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Progress bars + salary donut -->
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <div class="card">
+          <div class="card-title">Dept. % of Total Expenses</div>
+          <div class="prog-list">
+            <div><div class="prog-meta"><span class="prog-name">Salary</span><span class="prog-val">55.3%</span></div><div class="prog-bg"><div class="prog-fill" style="width:55.3%;background:var(--o1)"></div></div></div>
+            <div><div class="prog-meta"><span class="prog-name">Store</span><span class="prog-val">25.5%</span></div><div class="prog-bg"><div class="prog-fill" style="width:25.5%;background:#fb923c"></div></div></div>
+            <div><div class="prog-meta"><span class="prog-name">Marketing</span><span class="prog-val">7.4%</span></div><div class="prog-bg"><div class="prog-fill" style="width:7.4%;background:#fbbf24"></div></div></div>
+            <div><div class="prog-meta"><span class="prog-name">Shopify</span><span class="prog-val">5.9%</span></div><div class="prog-bg"><div class="prog-fill" style="width:5.9%;background:#f59e0b"></div></div></div>
+            <div><div class="prog-meta"><span class="prog-name">Others</span><span class="prog-val">4.7%</span></div><div class="prog-bg"><div class="prog-fill" style="width:4.7%;background:#d97706"></div></div></div>
+            <div><div class="prog-meta"><span class="prog-name">Lab</span><span class="prog-val">0.73%</span></div><div class="prog-bg"><div class="prog-fill" style="width:0.73%;background:#b45309"></div></div></div>
+            <div><div class="prog-meta"><span class="prog-name">Cosmetics + Production</span><span class="prog-val">0.56%</span></div><div class="prog-bg"><div class="prog-fill" style="width:0.56%;background:#92400e"></div></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Salary Team Split (Monthly)</div>
+          <div class="ch220"><canvas id="salary25"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Marketing Channels (Monthly)</div>
+          <div class="ch220"><canvas id="mkt25"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Profit Banner FY25 -->
+    <div class="profit-banner">
+      <div class="pb-item">
+        <div class="pb-label">Total Income</div>
+        <div class="pb-val">₹4,50,00,000</div>
+      </div>
+      <div class="pb-item">
+        <div class="pb-label">Total Expenses</div>
+        <div class="pb-val">₹4,09,50,492</div>
+        <div class="pb-sub">91% of income</div>
+      </div>
+      <div class="pb-item">
+        <div class="pb-label">Net Profit</div>
+        <div class="pb-val accent">₹4,04,950</div>
+      </div>
+      <div class="pb-item">
+        <div class="pb-label">Profit Margin</div>
+        <div class="pb-val accent">9.00%</div>
+        <div class="pb-sub">Significant improvement needed</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     FY 2026 – 27
+═══════════════════════════════════════════ -->
+<div class="year-section fy26">
+  <div class="container">
+
+    <!-- Year Header -->
+    <div class="year-head">
+      <div class="yh-left">
+        <div class="yh-tag"><span class="dot"></span> Forecasted Financial Year</div>
+        <div class="yh-title">FY 2026 – 27</div>
+      </div>
+      <div class="yh-right">
+        <div class="yh-kpi"><div class="kv">₹8,00,00,000</div><div class="kl">Target Income</div></div>
+        <div class="yh-kpi"><div class="kv">₹4,77,60,000</div><div class="kl">Budget Allocated</div></div>
+        <div class="yh-kpi"><div class="kv">₹3,22,40,000</div><div class="kl">Expected Profit</div></div>
+        <div class="yh-kpi"><div class="kv">40.30%</div><div class="kl">Target Margin</div></div>
+      </div>
+    </div>
+
+    <!-- KPI Strip -->
+    <div class="kpi-grid g4 mb36">
+      <div class="kpi-card">
+        <div class="kpi-label">Website + Ecom Target</div>
+        <div class="kpi-value">₹6.00 Cr</div>
+        <div class="kpi-sub">75% — up from 60%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Offline Target</div>
+        <div class="kpi-value">₹2.00 Cr</div>
+        <div class="kpi-sub">25% — down from 40%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Revenue Growth</div>
+        <div class="kpi-value">+77.8%</div>
+        <div class="kpi-sub">₹4.5 Cr → ₹8.0 Cr</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Margin Jump</div>
+        <div class="kpi-value">+31.3%</div>
+        <div class="kpi-sub">9% → 40.3%</div>
+      </div>
+    </div>
+
+    <!-- ── FORECASTED INCOME ── -->
+    <div class="sec-label">01 — Forecasted Income</div>
+
+    <div class="g13 mb36">
+      <div class="card">
+        <div class="card-title">Income Sources — FY 2026-27</div>
+        <table>
+          <thead>
+            <tr>
+              <th>Source</th>
+              <th class="r">Forecasted Amount (₹)</th>
+              <th class="r">% Share</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="plain">
+              <td>Website + Ecommerce</td>
+              <td class="r">₹6,00,00,000</td>
+              <td class="r"><span class="chip c-g">75%</span></td>
+            </tr>
+            <tr class="plain">
+              <td>Offline / Physical Sales</td>
+              <td class="r">₹2,00,00,000</td>
+              <td class="r"><span class="chip c-g">25%</span></td>
+            </tr>
+            <tr class="total-tr">
+              <td>TOTAL INCOME</td>
+              <td class="r">₹8,00,00,000</td>
+              <td class="r">100%</td>
+            </tr>
+            <tr class="profit-tr">
+              <td>Expected Profit (after budget)</td>
+              <td class="r">₹3,22,40,000</td>
+              <td class="r">40.30%</td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="height:20px"></div>
+        <div class="ch220"><canvas id="inc26Donut"></canvas></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">FY25-26 vs FY26-27 — Income Comparison</div>
+        <div class="ch300"><canvas id="incCompare"></canvas></div>
+      </div>
+    </div>
+
+    <!-- ── BUDGET ALLOCATION ── -->
+    <div class="sec-label">02 — Budget Allocation</div>
+
+    <div class="g2 mb24">
+      <div class="card">
+        <div class="card-title">Budget by Department (Annual)</div>
+        <div class="ch300"><canvas id="bud26Bar"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Budget Distribution (%)</div>
+        <div class="ch300"><canvas id="bud26Donut"></canvas></div>
+      </div>
+    </div>
+
+    <div class="g31 mb36">
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <div class="card">
+          <div class="card-title">Budget % of Total Allocation</div>
+          <div class="prog-list">
+            <div><div class="prog-meta"><span class="prog-name">Salary</span><span class="prog-val">₹2,64,00,000 · 33%</span></div><div class="prog-bg"><div class="prog-fill" style="width:33%;background:var(--g1)"></div></div></div>
+            <div><div class="prog-meta"><span class="prog-name">Store</span><span class="prog-val">₹1,32,00,000 · 16.5%</span></div><div class="prog-bg"><div class="prog-fill" style="width:16.5%;background:#34d399"></div></div></div>
+            <div><div class="prog-meta"><span class="prog-name">Marketing</span><span class="prog-val">₹48,00,000 · 6%</span></div><div class="prog-bg"><div class="prog-fill" style="width:6%;background:#6ee7b7"></div></div></div>
+            <div><div class="prog-meta"><span class="prog-name">Others</span><span class="prog-val">₹19,20,000 · 2.4%</span></div><div class="prog-bg"><div class="prog-fill" style="width:2.4%;background:#a7f3d0"></div></div></div>
+            <div><div class="prog-meta"><span class="prog-name">Shopify</span><span class="prog-val">₹7,20,000 · 0.9%</span></div><div class="prog-bg"><div class="prog-fill" style="width:0.9%;background:#d1fae5"></div></div></div>
+            <div><div class="prog-meta"><span class="prog-name">Lab</span><span class="prog-val">₹4,20,000 · 0.53%</span></div><div class="prog-bg"><div class="prog-fill" style="width:0.53%;background:#ecfdf5"></div></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Margin Improvement</div>
+          <div class="ch220"><canvas id="marginBar"></canvas></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Full Budget Allocation Table</div>
+        <table>
+          <thead>
+            <tr>
+              <th>Department</th>
+              <th class="r">Monthly Budget (₹)</th>
+              <th class="r">Yearly Budget (₹)</th>
+              <th class="r">% Share</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="plain"><td>STORE</td><td class="r">₹11,00,000</td><td class="r">₹1,32,00,000</td><td class="r"><span class="chip c-b">16.50%</span></td></tr>
+            <tr class="plain"><td>LAB</td><td class="r">₹35,000</td><td class="r">₹4,20,000</td><td class="r"><span class="chip c-n">0.53%</span></td></tr>
+            <tr class="plain"><td>COSMETICS</td><td class="r">₹12,500</td><td class="r">₹1,50,000</td><td class="r"><span class="chip c-n">0.19%</span></td></tr>
+            <tr class="plain"><td>PRODUCTION</td><td class="r">₹12,500</td><td class="r">₹1,50,000</td><td class="r"><span class="chip c-n">0.19%</span></td></tr>
+            <tr class="plain"><td>MARKETING</td><td class="r">₹4,00,000</td><td class="r">₹48,00,000</td><td class="r"><span class="chip c-b">6.00%</span></td></tr>
+            <tr class="plain"><td>SHOPIFY</td><td class="r">₹60,000</td><td class="r">₹7,20,000</td><td class="r"><span class="chip c-n">0.90%</span></td></tr>
+            <tr class="plain"><td>SALARY</td><td class="r">₹22,00,000</td><td class="r">₹2,64,00,000</td><td class="r"><span class="chip c-b">33.00%</span></td></tr>
+            <tr class="plain"><td>OTHERS</td><td class="r">₹1,60,000</td><td class="r">₹19,20,000</td><td class="r"><span class="chip c-n">2.40%</span></td></tr>
+            <tr class="total-tr">
+              <td>TOTAL</td>
+              <td class="r">₹39,80,000</td>
+              <td class="r">₹4,77,60,000</td>
+              <td class="r">58.50%</td>
+            </tr>
+            <tr class="note-tr"><td colspan="4">58.5% of ₹8 Cr target income. Remaining 41.5% = expected profit + buffer.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Profit Banner FY26 -->
+    <div class="profit-banner">
+      <div class="pb-item">
+        <div class="pb-label">Target Income</div>
+        <div class="pb-val">₹8,00,00,000</div>
+        <div class="pb-sub">+77.8% vs FY25-26</div>
+      </div>
+      <div class="pb-item">
+        <div class="pb-label">Budget Allocated</div>
+        <div class="pb-val">₹4,77,60,000</div>
+        <div class="pb-sub">59.7% of income</div>
+      </div>
+      <div class="pb-item">
+        <div class="pb-label">Expected Profit</div>
+        <div class="pb-val accent">₹3,22,40,000</div>
+      </div>
+      <div class="pb-item">
+        <div class="pb-label">Profit Margin</div>
+        <div class="pb-val accent">40.30%</div>
+        <div class="pb-sub">Up from 9% 🎯</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     COMPARISON SECTION
+═══════════════════════════════════════════ -->
+<div class="year-section" style="padding:60px 0">
+  <div class="container">
+    <div class="compare-strip">
+      <h2>Year-on-Year Comparison</h2>
+      <div class="g2">
+        <div class="card">
+          <div class="card-title">Revenue &amp; Profit — FY25-26 vs FY26-27</div>
+          <div class="ch300"><canvas id="compareBar"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Income Channel Mix Shift</div>
+          <div class="ch300"><canvas id="channelShift"></canvas></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- FOOTER -->
+<div class="doc-footer">
+  <span>VEDI Budget Forecasting · All figures in Indian Rupees (₹)</span>
+  <span>FY 2025–26 Actuals &nbsp;|&nbsp; FY 2026–27 Forecast</span>
+  <span>Generated March 2026</span>
+</div>
+
+
+<script>
+  // ── Global defaults ──
+  Chart.defaults.color = '#6b6560';
+  Chart.defaults.borderColor = 'rgba(255,255,255,0.06)';
+  Chart.defaults.font.family = "'DM Sans', sans-serif";
+  Chart.defaults.font.size = 11;
+
+  const O1 = '#f97316', O2 = '#ea580c', O3 = '#c2410c', O4 = '#9a3412';
+  const G1 = '#4ade80', G2 = '#22c55e', G3 = '#16a34a', G4 = '#15803d';
+  const B1 = '#60a5fa', B2 = '#3b82f6';
+  const MUTED = '#6b6560';
+
+  // ── FY25: Income Donut ──
+  new Chart(document.getElementById('inc25Donut'), {
+    type: 'doughnut',
+    data: {
+      labels: ['Website + Ecom (60%)', 'Offline (40%)'],
+      datasets: [{ data: [60, 40], backgroundColor: [O1, O4], borderWidth: 2, borderColor: '#1f1d1a', hoverOffset: 6 }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false, cutout: '68%',
+      plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, padding: 14, color: '#a09890' } } }
+    }
+  });
+
+  // ── FY25: Income Overview Bar ──
+  new Chart(document.getElementById('inc25Overview'), {
+    type: 'bar',
+    data: {
+      labels: ['Total Income', 'Total Expenses', 'Net Profit'],
+      datasets: [{
+        data: [4.50, 4.095, 0.0405],
+        backgroundColor: [O1, O3, '#fbbf24'],
+        borderRadius: 6, borderSkipped: false
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { grid: { display: false } },
+        y: { ticks: { callback: v => '₹' + v + ' Cr', color: MUTED } }
+      }
+    }
+  });
+
+  // ── FY25: Expense Bar ──
+  new Chart(document.getElementById('exp25Bar'), {
+    type: 'bar',
+    data: {
+      labels: ['Salary', 'Store', 'Marketing', 'Shopify', 'Others', 'Lab', 'Cosmetics', 'Production'],
+      datasets: [{
+        label: 'Annual Expense',
+        data: [22638492, 10440000, 3024000, 2400000, 1920000, 300000, 108000, 120000],
+        backgroundColor: [O1, O2, O3, O4, '#fb923c', '#fdba74', '#fed7aa', '#ffedd5'],
+        borderRadius: 5, borderSkipped: false
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { grid: { display: false }, ticks: { maxRotation: 35 } },
+        y: { ticks: { callback: v => '₹' + (v >= 1e7 ? (v/1e7).toFixed(1)+'Cr' : (v/1e5).toFixed(0)+'L'), color: MUTED } }
+      }
+    }
+  });
+
+  // ── FY25: Expense Donut ──
+  new Chart(document.getElementById('exp25Donut'), {
+    type: 'doughnut',
+    data: {
+      labels: ['Salary 55.3%', 'Store 25.5%', 'Marketing 7.4%', 'Shopify 5.9%', 'Others 4.7%', 'Lab+Rest 1.2%'],
+      datasets: [{
+        data: [55.3, 25.5, 7.4, 5.9, 4.7, 1.2],
+        backgroundColor: [O1, O2, O3, O4, '#fb923c', '#fdba74'],
+        borderWidth: 2, borderColor: '#1f1d1a', hoverOffset: 6
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false, cutout: '60%',
+      plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, padding: 12, color: '#a09890', font: { size: 10 } } } }
+    }
+  });
+
+  // ── FY25: Salary Donut ──
+  new Chart(document.getElementById('salary25'), {
+    type: 'doughnut',
+    data: {
+      labels: ['Head Office', 'TN Team', 'Blr + Mumbai', 'Expenses'],
+      datasets: [{
+        data: [959281, 488085, 221413, 217762],
+        backgroundColor: [O1, O2, O3, O4],
+        borderWidth: 2, borderColor: '#1f1d1a', hoverOffset: 5
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false, cutout: '62%',
+      plugins: { legend: { position: 'bottom', labels: { boxWidth: 9, padding: 10, color: '#a09890', font: { size: 10 } } } }
+    }
+  });
+
+  // ── FY25: Marketing Bar ──
+  new Chart(document.getElementById('mkt25'), {
+    type: 'bar',
+    data: {
+      labels: ['SSM', 'SEO', 'Performance', 'Amazon'],
+      datasets: [{
+        data: [80000, 75000, 62000, 35000],
+        backgroundColor: [O1, O2, O3, O4],
+        borderRadius: 5, borderSkipped: false
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      indexAxis: 'y',
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { ticks: { callback: v => '₹' + v/1000 + 'K', color: MUTED } },
+        y: { grid: { display: false } }
+      }
+    }
+  });
+
+  // ── FY26: Income Donut ──
+  new Chart(document.getElementById('inc26Donut'), {
+    type: 'doughnut',
+    data: {
+      labels: ['Website + Ecom (75%)', 'Offline (25%)'],
+      datasets: [{ data: [75, 25], backgroundColor: [G1, G4], borderWidth: 2, borderColor: '#1f1d1a', hoverOffset: 6 }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false, cutout: '68%',
+      plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, padding: 14, color: '#a09890' } } }
+    }
+  });
+
+  // ── FY26: Income Comparison ──
+  new Chart(document.getElementById('incCompare'), {
+    type: 'bar',
+    data: {
+      labels: ['Website + Ecom', 'Offline', 'Total'],
+      datasets: [
+        { label: 'FY 2025-26', data: [2.7, 1.8, 4.5], backgroundColor: 'rgba(249,115,22,0.6)', borderRadius: 5, borderSkipped: false },
+        { label: 'FY 2026-27', data: [6.0, 2.0, 8.0], backgroundColor: G1, borderRadius: 5, borderSkipped: false }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, padding: 14, color: '#a09890' } } },
+      scales: {
+        x: { grid: { display: false } },
+        y: { ticks: { callback: v => '₹' + v + ' Cr', color: MUTED } }
+      }
+    }
+  });
+
+  // ── FY26: Budget Bar ──
+  new Chart(document.getElementById('bud26Bar'), {
+    type: 'bar',
+    data: {
+      labels: ['Salary', 'Store', 'Marketing', 'Others', 'Shopify', 'Lab', 'Cosmetics', 'Production'],
+      datasets: [{
+        data: [26400000, 13200000, 4800000, 1920000, 720000, 420000, 150000, 150000],
+        backgroundColor: [G1, G2, G3, G4, '#34d399', '#6ee7b7', '#a7f3d0', '#d1fae5'],
+        borderRadius: 5, borderSkipped: false
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { grid: { display: false }, ticks: { maxRotation: 35 } },
+        y: { ticks: { callback: v => '₹' + (v >= 1e7 ? (v/1e7).toFixed(1)+'Cr' : (v/1e5).toFixed(0)+'L'), color: MUTED } }
+      }
+    }
+  });
+
+  // ── FY26: Budget Donut ──
+  new Chart(document.getElementById('bud26Donut'), {
+    type: 'doughnut',
+    data: {
+      labels: ['Salary 33%', 'Store 16.5%', 'Marketing 6%', 'Others 2.4%', 'Shopify 0.9%', 'Rest 0.9%'],
+      datasets: [{
+        data: [33, 16.5, 6, 2.4, 0.9, 0.9],
+        backgroundColor: [G1, G2, G3, G4, '#34d399', '#6ee7b7'],
+        borderWidth: 2, borderColor: '#1f1d1a', hoverOffset: 6
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false, cutout: '60%',
+      plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, padding: 12, color: '#a09890', font: { size: 10 } } } }
+    }
+  });
+
+  // ── Margin Improvement ──
+  new Chart(document.getElementById('marginBar'), {
+    type: 'bar',
+    data: {
+      labels: ['FY 2025-26', 'FY 2026-27'],
+      datasets: [{
+        label: 'Profit Margin %',
+        data: [9, 40.3],
+        backgroundColor: ['rgba(249,115,22,0.7)', G1],
+        borderRadius: 6, borderSkipped: false
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { grid: { display: false } },
+        y: { max: 50, ticks: { callback: v => v + '%', color: MUTED } }
+      }
+    }
+  });
+
+  // ── Year Compare Bar ──
+  new Chart(document.getElementById('compareBar'), {
+    type: 'bar',
+    data: {
+      labels: ['Revenue', 'Expenses / Budget', 'Profit'],
+      datasets: [
+        { label: 'FY 2025-26', data: [4.5, 4.095, 0.0405], backgroundColor: 'rgba(249,115,22,0.7)', borderRadius: 5, borderSkipped: false },
+        { label: 'FY 2026-27', data: [8.0, 4.776, 3.224], backgroundColor: G1, borderRadius: 5, borderSkipped: false }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, padding: 14, color: '#a09890' } } },
+      scales: {
+        x: { grid: { display: false } },
+        y: { ticks: { callback: v => '₹' + v + ' Cr', color: MUTED } }
+      }
+    }
+  });
+
+  // ── Channel Mix Shift ──
+  new Chart(document.getElementById('channelShift'), {
+    type: 'bar',
+    data: {
+      labels: ['Website + Ecom', 'Offline'],
+      datasets: [
+        { label: 'FY 2025-26 (%)', data: [60, 40], backgroundColor: 'rgba(249,115,22,0.7)', borderRadius: 5, borderSkipped: false },
+        { label: 'FY 2026-27 (%)', data: [75, 25], backgroundColor: G1, borderRadius: 5, borderSkipped: false }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, padding: 14, color: '#a09890' } } },
+      scales: {
+        x: { grid: { display: false } },
+        y: { max: 100, ticks: { callback: v => v + '%', color: MUTED } }
+      }
+    }
+  });
+</script>
+</body>
+</html>
